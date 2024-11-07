@@ -1,4 +1,4 @@
-# Welcome to the llm_func_demo wiki!
+# Welcome to the llm_func_demo!
 ## 大模型重要信息收集:
 ### LLMs相关内容:
 微调-langchain-激活函数-agent-大模型基础-训练集-评测-软硬件-进阶面等
