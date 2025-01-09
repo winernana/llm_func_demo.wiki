@@ -8,6 +8,10 @@ pod控制器:掌握各种控制器的特点及使用方式 *** <br>
 
 安全: 集群的认证  鉴权  访问控制 原理及其流程<br>
 
+HELM: linux yaml  掌握HELM原理  HELM模板自定义   HELM部署一些常用插件<br> 
+
 服务分类 <br>
     有状态服务: DBMS数据库管理服务<br>
     无状态服务<br>
+
+运维 1. kubeadm 源码修改   2. kubernetes高可用构建
