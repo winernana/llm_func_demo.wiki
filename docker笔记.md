@@ -1,1 +1,1 @@
-这是docker相关的笔记
+docker底层技术支持:：Namespaces（做隔离）、CGroups（做资源限制）、UnionFS（镜像和容器的分层） the-underlying-technology Docker 底层架构分析 <br>
