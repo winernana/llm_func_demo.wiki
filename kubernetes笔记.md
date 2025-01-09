@@ -14,4 +14,4 @@ HELM: linux yaml  掌握HELM原理  HELM模板自定义   HELM部署一些常用
     有状态服务: DBMS数据库管理服务<br>
     无状态服务<br>
 
-运维 1. kubeadm 源码修改   2. kubernetes高可用构建
+运维 1. kubeadm 源码修改,达到证书可用期限为10年   2. kubernetes高可用构建(不能出现单个节点异常,导致集群不可用)
