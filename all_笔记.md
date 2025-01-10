@@ -9,10 +9,14 @@
 **分割线语法**: 在单独一行上使用三个或多个星号(***)、破折号（---）、或下划线（___）,并且不能包含其他内容;   
 **链接语法**: 链接文本放在中括号内，链接地址放在后面的括号中，链接title可选,[超链接显示名](超链接地址 "超链接title");  
 **图片语法**: 加图像，请使用感叹号 (!), 然后在方括号增加替代文本，图片链接放在圆括号里，括号里的链接后可以增加一个可选的图片标题文本。![图片alt](图片链接 "图片title");  
-**转义字符语法** 要显示原本用于格式化 Markdown 文档的字符，请在字符前面添加反斜杠字符 \ 。
+**转义字符语法**: 要显示原本用于格式化 Markdown 文档的字符，请在字符前面添加反斜杠字符 \ 。
 
-linux free详解
-![image](https://github.com/user-attachments/assets/ebae629f-3742-4b5b-984d-a1abbc1dff9e)
+### linux free详解  
+![image](https://github.com/user-attachments/assets/ebae629f-3742-4b5b-984d-a1abbc1dff9e)  
+total：表示物理内存总量(total = used + free)  
+used：表示总计分配给缓存（包含buffers 与cache ）使用的数量，但其中可能部分缓存并未实际使用。  
+free：未被分配的内存。    shared：共享内存，一般系统不会用到，这里也不讨论。
+buffers：系统分配但未被使用的buffers 数量。  cached：系统分配但未被使用的cache 数量。
 
 zero-shot:直接给出任务等待模型返回结果  
 few-shot: 再给出任务时同时会给模型一些样例对任务进行阐释,帮助模型明确用户意图  
