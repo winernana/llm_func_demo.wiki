@@ -1,3 +1,4 @@
+从docker到kubernetes    https://github.com/cnych/kubernetes-learning?tab=readme-ov-file <br> 
 kubernetes: 构建k8s集群<br>
 资源清单:资源 掌握资源清单的语法  编写   pod  掌握pod的生命周期***<br>
 pod控制器:掌握各种控制器的特点及使用方式 *** <br>
