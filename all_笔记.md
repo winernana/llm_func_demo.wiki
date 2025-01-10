@@ -1,3 +1,8 @@
+markdown语法:  https://markdown.com.cn/basic-syntax/headings.html
+标题语法:要创建标题，请在单词或短语前面添加井号 (#) 。# 的数量代表了标题的级别。例如，添加三个 # 表示创建一个三级标题 (<h3>) (例如：### My Header)
+段落语法: 要创建段落，使用空白行将一行或多行文本进行分隔
+换行语法:在一行末尾添加两个或多个空格,然后回车就可创建一个换行<br>;
+
 linux free详解
 ![image](https://github.com/user-attachments/assets/ebae629f-3742-4b5b-984d-a1abbc1dff9e)
 
