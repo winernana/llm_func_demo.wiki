@@ -1,1 +1,5 @@
+https://yeasy.gitbook.io/docker_practice/image/list  <br>
 docker底层技术支持:：Namespaces（做隔离）、CGroups（做资源限制）、UnionFS（镜像和容器的分层） the-underlying-technology Docker 底层架构分析 <br>
+docker容器拥有自己的root文件系统,自己的网络配置、自己的进程空间、甚至自己的用户ID空间。容器内的进程是运行在一个隔离的环境里，使用起来，就好像是在一个独立于宿主的系统下操作一样。这种特性使得容器封装的应用比直接在宿主运行更加安全。<br>
+
+直接前往[官方文档](https://docs.docker.com/install/)选择合适的平台安装即可，比如我们这里想要在centos系统上安装 Docker，这前往地址https://docs.docker.com/install/linux/docker-ce/centos/根据提示安装即可。<br>
