@@ -14,4 +14,5 @@ yum erase -y docker docker-common docker-engine**
 通过yum工具包添加yum源：**yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo**
 在CentOS下使用yum安装Docker-ce并启动：**yum -y install docker-ce    
 systemctl start docker**
-查看Docker的信息和版本：**docker version     docker info**
+查看Docker的信息和版本：**docker version   、、、  docker info**；  
+  
