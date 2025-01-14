@@ -75,5 +75,5 @@ Docker镜像是由文件系统叠加而成的，系统的最底层是bootfs，�
 
 查看镜像文件: docker images  
 
--REPOSITORY         -     TAG    -   IMAGE ID    -    CREATED      -       SIZE-
--jackfrued/mywebserver  - latest  -  795b294d265a  -  14 seconds ago  -    189 MB-
+|REPOSITORY         |     TAG    |   IMAGE ID    |    CREATED      |       SIZE|
+|jackfrued/mywebserver  | latest  |  795b294d265a  |  14 seconds ago  |    189 MB|
