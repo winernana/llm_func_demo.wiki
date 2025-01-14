@@ -8,13 +8,36 @@ docker容器拥有自己的root文件系统,自己的网络配置、自己的进
 
 ### 安装docker
 确定操作系统内核版本（CentOS 7要求64位，内核版本3.10+；CentOS 6要求64位，内核版本2.6+）：**uname -r**;   
+
 更新系统底层的库文件（建议一定要执行，否则在使用Docker时可能会出现莫名其妙的问题）: **yum update**;  
+
 移除可能存在的旧的Docker版本：**yum list installed | grep docker    
 yum erase -y docker docker-common docker-engine**
+
 通过yum工具包添加yum源：**yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo**
+
 在CentOS下使用yum安装Docker-ce并启动：**yum -y install docker-ce    
+
 systemctl start docker**
+
 查看Docker的信息和版本：**docker version   |||  docker info**；  
 
 从Docker的镜像仓库下载名为hello-world的镜像文件： **docker pull hello-world**；  
+
 查看所有镜像文件： **docker images**；  
+
+通过镜像文件创建并运行容器:docker container run --name mycontainer hello-world   
+说明:其中mycontainer是我们给容器起的名字，跟在--name参数之后；hello-world就是我们刚才下载的镜像文件。  
+
+**如果要删除这个容器，可以使用下面的命令**: docker container rm mycontainer   
+
+**在删除容器之后，我们还可以删除刚才下载的镜像文件**:   docker rmi hello-world
+
+**docker container run -d -p 80:80 --rm --name mynginx nginx**   
+命令参数说明:-d表示容器在后台运行,并显示容器的ID; -p是用来映射容器的端口到宿主机的端口,冒号前面是宿主机的端口,冒号后面是容器内部使用的端口; -rm表示容器停止后自动删除容器(执行命令docker container stop mynginx后，容器就不复存在了);    
+
+如果需要将自己的Web项目（页面）部署到Nginx上，可以使用容器拷贝命令将指定路径下所有的文件和文件夹拷贝到容器的指定目录中。
+docker container cp /root/web/index.html mynginx:/usr/share/nginx/html  
+
+如果不愿意拷贝文件也可以在创建容器时通过数据卷操作--volume将指定的文件夹映射到容器的某个目录中
+docker container run -d -p 80:80 --rm --name mynginx --volume /root/docker/nginx/html:/usr/share/nginx/html nginx
