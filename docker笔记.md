@@ -4,4 +4,11 @@ docker容器拥有自己的root文件系统,自己的网络配置、自己的进
 
 直接前往[官方文档](https://docs.docker.com/install/)选择合适的平台安装即可，比如我们这里想要在centos系统上安装 Docker，这前往地址https://docs.docker.com/install/linux/docker-ce/centos/根据提示安装即可。<br>
 
-**编写Dockerfile文件，编写指令**：如，使用FROM指令指定基础镜像，COPY指令复制文件，RUN指令指定要运行的命令，ENV设置环境变量，EXPOSE指定容器要暴露的端口，WORKDIR设置当前工作目录，CMD容器启动时运行命令，等等指令构建镜像。
+**编写Dockerfile文件，编写指令**：如，使用FROM指令指定基础镜像，COPY指令复制文件，RUN指令指定要运行的命令，ENV设置环境变量，EXPOSE指定容器要暴露的端口，WORKDIR设置当前工作目录，CMD容器启动时运行命令，等等指令构建镜像。  
+
+### 安装docker
+确定操作系统内核版本（CentOS 7要求64位，内核版本3.10+；CentOS 6要求64位，内核版本2.6+）：**uname -r**;   
+更新系统底层的库文件（建议一定要执行，否则在使用Docker时可能会出现莫名其妙的问题）: **yum update**;  
+移除可能存在的旧的Docker版本：**yum list installed | grep docker
+yum erase -y docker docker-common docker-engine**
+
