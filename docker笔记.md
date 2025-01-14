@@ -62,3 +62,18 @@ docker run -d -p 6382:6379 --name redis-slave-3 --link redis-master:redis-master
 
 接下来我们进入名为redis-master的容器，看看主从复制的配置是否成功。docker exec -it redis-master /bin/bash ,通过redis-cli启动命令行工具
 
+### 构建镜像
+Docker镜像是由文件系统叠加而成的，系统的最底层是bootfs，相当于就是Linux内核的引导文件系统；接下来第二层是rootfs，这一层可以是一种或多种操作系统（如Debian或Ubuntu文件系统），Docker中的rootfs是只读状态的；Docker利用联合挂载技术将各层文件系统叠加到一起，最终的文件系统会包含有底层的文件和目录，这样的文件系统就是一个镜像。  
+
+**构建镜像的两种方式**：  
+1. 使用docker commit命令。（不推荐）  
+2. 使用docker build命令和Dockerfile文件。  
+
+**首先我们通过下面的命令查看容器的ID**: docker ls -a  
+
+提交定制的容器:docker commit 014bdb321612 jackfrued/mywebserver  
+
+查看镜像文件: docker images  
+
+REPOSITORY              TAG       IMAGE ID        CREATED             SIZE
+jackfrued/mywebserver   latest    795b294d265a    14 seconds ago      189 MB
