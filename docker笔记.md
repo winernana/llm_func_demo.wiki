@@ -73,7 +73,17 @@ Docker镜像是由文件系统叠加而成的，系统的最底层是bootfs，�
 
 提交定制的容器:docker commit 014bdb321612 jackfrued/mywebserver  
 
-查看镜像文件: docker images  
-
+查看镜像文件: docker images    
 |REPOSITORY         |     TAG    |   IMAGE ID    |    CREATED      |       SIZE|  
 |jackfrued/mywebserver  | latest  |  795b294d265a  |  14 seconds ago  |    189 MB|
+
+### 使用dockerfile构建镜像文件  
+Dockerfile使用DSL（Domain Specific Language）来构建一个Docker镜像，只要编辑好了Dockerfile文件，就可以使用docker build命令来构建一个新的镜像。  
+
+![image](https://github.com/user-attachments/assets/a11a038e-8234-4f2a-918e-92c8672aed3d)
+
+![image](https://github.com/user-attachments/assets/df334cab-e939-4d19-b22f-e1188bc95ddc)
+![image](https://github.com/user-attachments/assets/c1ac495f-344a-44ff-b84f-06faf056c1ca)
+
+
+
