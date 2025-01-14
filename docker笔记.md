@@ -84,6 +84,14 @@ Dockerfile使用DSL（Domain Specific Language）来构建一个Docker镜像，�
 
 ![image](https://github.com/user-attachments/assets/df334cab-e939-4d19-b22f-e1188bc95ddc)
 ![image](https://github.com/user-attachments/assets/c1ac495f-344a-44ff-b84f-06faf056c1ca)
+dockerfile文件特殊说明:dockerfile文件通过特殊指令来指定基础镜像(FROM指令)、创建容器后需要指定的命令（RUN指令）以及需要暴露的端口（expose）等信息。  
+
+接下来我们使用docker build命令来创建镜像: **docker build -t "jackfrued/myapp" .**, 注意命令最后面的.千万不能漏掉,它表示从当前路径下寻找Dockerfile   
+
+如果想知道镜像文件是如何创建出来的，可以使用下面的命令: docker history jackfrued/myapp   
+
+使用该镜像来创建容器运行Web服务器: docker run -d -p 8000:8000 --name myapp jackfrued/myapp    
+
 
 
 
