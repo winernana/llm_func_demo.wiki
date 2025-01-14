@@ -41,3 +41,24 @@ docker container cp /root/web/index.html mynginx:/usr/share/nginx/html
 
 如果不愿意拷贝文件也可以在创建容器时通过数据卷操作--volume将指定的文件夹映射到容器的某个目录中  
 docker container run -d -p 80:80 --rm --name mynginx --volume /root/docker/nginx/html:/usr/share/nginx/html nginx
+
+**查看运行中的容器**: docker ps  
+
+要启动和停止容器: docker start mynginx   /    docker stop mynginx   
+
+**要删除正在运行中的容器**:  docker rm -f mynginx    
+
+说明:上面创建容器和拷贝文件的命令中，container是可以省略的，也就是说docker container run和docker run是一样的，而docker container cp和docker cp是一样的。此外，命令中的--volume也可以缩写为-v，就如同-d是--detach的缩写，-p是--publish的缩写。$PWD代表宿主系统当前文件夹，这些对于使用过Unix或者Linux系统的人来说，应该是很容易理解的。  
+
+**我们先用docker exec命令进入容器的交互式环境**: docker exec -it mysql8x /bin/bash   
+
+### 运行redis
+接下来我们试一试运行多个容器并让多个容器之间通过网络通信。我们创建4个Redis容器来实现一主三从的主从复制结构。  
+docker run -d -p 6379:6379 --name redis-master redis   
+docker run -d -p 6380:6379 --name redis-slave-1 --link redis-master:redis-master redis redis-server --replicaof redis-master 6379   
+docker run -d -p 6381:6379 --name redis-slave-2 --link redis-master:redis-master redis redis-server --replicaof redis-master 6379   
+docker run -d -p 6382:6379 --name redis-slave-3 --link redis-master:redis-master redis redis-server --replicaof redis-master 6379   
+上面的命令中，--link参数用于给容器创建网络别名，因为三台从机（slave）需要通过网络连接自己的主机（master）。虽然，我们可以通过docker inspect --format '{{ .NetworkSettings.IPAddress }}' <container-ID>命令来查看到容器的IP地址，但是由于容器的即装即用性，容器的IP地址有可能会发生变化，如果直接使用IP地址，在容器重启后就可能会因为IP地址的变化导致从机无法连接到主机。使用--link参数创建网络别名就是为了在启动Redis服务器时在redis-server后面的--replicaof参数后使用这个别名而不是IP地址。  
+
+接下来我们进入名为redis-master的容器，看看主从复制的配置是否成功。docker exec -it redis-master /bin/bash ,通过redis-cli启动命令行工具
+
