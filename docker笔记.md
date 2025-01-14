@@ -15,4 +15,6 @@ yum erase -y docker docker-common docker-engine**
 在CentOS下使用yum安装Docker-ce并启动：**yum -y install docker-ce    
 systemctl start docker**
 查看Docker的信息和版本：**docker version   |||  docker info**；  
-  
+
+从Docker的镜像仓库下载名为hello-world的镜像文件： **docker pull hello-world**；  
+查看所有镜像文件： **docker images**；  
