@@ -36,8 +36,8 @@ systemctl start docker**
 **docker container run -d -p 80:80 --rm --name mynginx nginx**   
 命令参数说明:-d表示容器在后台运行,并显示容器的ID; -p是用来映射容器的端口到宿主机的端口,冒号前面是宿主机的端口,冒号后面是容器内部使用的端口; -rm表示容器停止后自动删除容器(执行命令docker container stop mynginx后，容器就不复存在了);    
 
-如果需要将自己的Web项目（页面）部署到Nginx上，可以使用容器拷贝命令将指定路径下所有的文件和文件夹拷贝到容器的指定目录中。
+如果需要将自己的Web项目（页面）部署到Nginx上，可以使用容器拷贝命令将指定路径下所有的文件和文件夹拷贝到容器的指定目录中。  
 docker container cp /root/web/index.html mynginx:/usr/share/nginx/html  
 
-如果不愿意拷贝文件也可以在创建容器时通过数据卷操作--volume将指定的文件夹映射到容器的某个目录中
+如果不愿意拷贝文件也可以在创建容器时通过数据卷操作--volume将指定的文件夹映射到容器的某个目录中  
 docker container run -d -p 80:80 --rm --name mynginx --volume /root/docker/nginx/html:/usr/share/nginx/html nginx
