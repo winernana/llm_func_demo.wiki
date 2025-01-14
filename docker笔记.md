@@ -9,6 +9,9 @@ docker容器拥有自己的root文件系统,自己的网络配置、自己的进
 ### 安装docker
 确定操作系统内核版本（CentOS 7要求64位，内核版本3.10+；CentOS 6要求64位，内核版本2.6+）：**uname -r**;   
 更新系统底层的库文件（建议一定要执行，否则在使用Docker时可能会出现莫名其妙的问题）: **yum update**;  
-移除可能存在的旧的Docker版本：**yum list installed | grep docker
+移除可能存在的旧的Docker版本：**yum list installed | grep docker    
 yum erase -y docker docker-common docker-engine**
-
+通过yum工具包添加yum源：**yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo**
+在CentOS下使用yum安装Docker-ce并启动：**yum -y install docker-ce    
+systemctl start docker**
+查看Docker的信息和版本：**docker version     docker info**
