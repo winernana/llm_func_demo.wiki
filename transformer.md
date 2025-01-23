@@ -1,0 +1,4 @@
+Embedding词嵌入向量
+词转化为向量就叫Embedding
+
+Position Encoding位置编码:位置编码是一个固定的向量,表示单词在句子中的位置
