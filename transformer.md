@@ -15,4 +15,9 @@ Position Encoding位置编码:位置编码是一个固定的向量,表示单词�
 矩阵中某个数值 102.7999  --> 102,量化后模型的存储需求变小,推理精度会有一定的下降。     
 浮点数越长，需要的算力越大；反之，需要的算力就少。  
 
+multi-head attention多头注意力机制:其主要就是将一个多维的矩阵(n*d)拆分为多个head1:(n*d/2)和head2:(n*d/2),拆分后2个head可以并行计算,计算完成后拼接合并mutl-head=(head1+head2)  
+
+把一台服务器上prefill阶段产生的kv-cache传给另一台服务器的decode阶段使用,是当前网络创新的主要发力点,比如流式输出.  
+
+transformer运作可视化界面:   https://poloclub.github.io/transformer-explainer/   
 
