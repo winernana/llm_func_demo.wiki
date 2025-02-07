@@ -20,4 +20,11 @@ multi-head attention多头注意力机制:其主要就是将一个多维的矩�
 把一台服务器上prefill阶段产生的kv-cache传给另一台服务器的decode阶段使用,是当前网络创新的主要发力点,比如流式输出.  
 
 transformer运作可视化界面:   https://poloclub.github.io/transformer-explainer/   
+三维可视化llm推理过程:   https://bbycroft.net/llm   
+
+大模型系统学习课程:刘知远 [清华NLP]刘知远团队大模型公开课全网首发|带你从入门到实践
+大模型系统学习课程:吴恩达, llm cookbook
+
+模型蒸馏是一种知识迁移技术，其核心在于将一个大规模、预训练的教师模型（Teacher Model）所蕴含的知识传递给一个规模较小的学生模型（Student Model）  
+
 
