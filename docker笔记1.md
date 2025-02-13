@@ -17,6 +17,9 @@ docker容器拥有自己的root文件系统,自己的网络配置、自己的进
 
 在CentOS下使用yum安装Docker-ce并启动：**yum -y install docker-ce**    
 
+**Docker Daemon**启动: service docker start  或者systemctl start docker.service  
+启动成功后，通过 ps命令即可看到 docker daemon 进程  : ps aux | grep dockerd
+
 **systemctl start docker**
 
 查看Docker的信息和版本：**docker version   |||  docker info**；  
@@ -39,7 +42,7 @@ docker容器拥有自己的root文件系统,自己的网络配置、自己的进
 docker container cp /root/web/index.html mynginx:/usr/share/nginx/html  
 
 如果不愿意拷贝文件也可以在创建容器时通过数据卷操作--volume将指定的文件夹映射到容器的某个目录中  
-docker container run -d -p 80:80 --rm --name mynginx --volume /root/docker/nginx/html:/usr/share/nginx/html nginx
+docker container run -d -p 80:80 --rm --name mynginx --volume /root/docker/nginx/html:/usr/share/nginx/html  
 
 **查看运行中的容器**: docker ps  
 
