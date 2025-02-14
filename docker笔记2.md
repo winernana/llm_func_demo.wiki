@@ -11,5 +11,15 @@ docker是一种轻量级的虚拟化技术,目的和虚拟机一样,都是为了
 docker的优势:能够更高效的利用系统源/更快速的启动时间/一致的运行环境/持续交付和部署/更轻松的迁移/;  
 
 Docker 有三大基本概念，分别是镜像（Image）、容器（Container）和仓库（Repository）。镜像是 Docker 容器运行的前提，仓库是存放镜像的场所。  
-按照 Docker 最佳实践的要求，容器不应该向其存储层内写入任何数据，容器存储层要保持无状态化。所有的文件写入操作，**都应该使用[数据卷（Volume）]**(https://www.quanxiaoha.com/docker/docker-volume.html) 、或者 绑定宿主目录，在这些位置的读写会跳过容器存储层，直接对宿主（或网络存储）发生读写，其性能和稳定性更高。
-数据卷的生存周期**独立于容器**，容器消亡，数据卷不会消亡。因此，使用数据卷后，容器删除或者重新运行之后，**数据却不会丢失**。
+按照 Docker 最佳实践的要求，容器不应该向其存储层内写入任何数据，容器存储层要保持无状态化。所有的文件写入操作，**都应该使用[数据卷（Volume）]**(https://www.quanxiaoha.com/docker/docker-volume.html) 、或者 绑定宿主目录，在这些位置的读写会跳过容器存储层，直接对宿主（或网络存储）发生读写，其性能和稳定性更高。  
+数据卷的生存周期**独立于容器**，容器消亡，数据卷不会消亡。因此，使用数据卷后，容器删除或者重新运行之后，**数据却不会丢失**。  
+
+**WLS2**:是 "Windows Subsystem for Linux" 的缩写,是 Windows 系统的 Linux 子系统, 它的主要目标是提高文件系统性能，以及添加完全的系统调用兼容性。
+
+启用虚拟机功能: dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart；    
+安装 WSL 2 之前，必须启用“虚拟化”可选功能，以管理员身份打开 PowerShell 并运行启用虚拟机功能命令。  
+
+--搜索镜像-- :搜索mysql相关的镜像  docker search mysql;  
+
+
+
