@@ -20,6 +20,13 @@ Docker 有三大基本概念，分别是镜像（Image）、容器（Container�
 安装 WSL 2 之前，必须启用“虚拟化”可选功能，以管理员身份打开 PowerShell 并运行启用虚拟机功能命令。  
 
 __搜索镜像__ :搜索mysql相关的镜像  docker search mysql;  
+返回字段说明:name-镜像名称/  description-镜像描述信息/  starts-用户标星数/  official-是否为官方提供,[ok]为官方提供。  
+
+docker search --help,查看命令参数
+搜索 Stars 数超过 100 的 mysql 镜像：docker search --filter=starts=100 mysql;  
+
+### 拉取&下载镜像
+可以通过 pull 命令下载镜像, 命令如下： docker pull [image_name(镜像名称)]:[tag(进行标签,通常是镜像的版本号)]
 
 
 
