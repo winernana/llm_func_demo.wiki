@@ -26,7 +26,11 @@ docker search --help,查看命令参数
 搜索 Stars 数超过 100 的 mysql 镜像：docker search --filter=starts=100 mysql;  
 
 ### 拉取&下载镜像
-可以通过 pull 命令下载镜像, 命令如下： docker pull [image_name(镜像名称)]:[tag(进行标签,通常是镜像的版本号)]
+可以通过 pull 命令下载镜像, 命令如下： docker pull [image_name(镜像名称)]:[tag(进行标签,通常是镜像的版本号)]   ex:  docker pull mysql:5.7;  
+
+### iamges命令列出镜像  docker images/  docker images ls;  
+字段说明: REPOSITORY: 来自于哪个仓库；TAG: 镜像的标签信息; IMAGE ID: 镜像的 ID, 如果您看到两个 ID 完全相同，那么实际上，它们指向的是同一个镜像，只是标签名称不同罢了；CREATED: 镜像创建于什么时间；SIZE: 镜像的大小，优秀的镜像一般体积都比较小，小哈更倾向于轻量级的 alpine 版本镜像；
+
 
 
 
