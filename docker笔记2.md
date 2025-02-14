@@ -19,7 +19,7 @@ Docker 有三大基本概念，分别是镜像（Image）、容器（Container�
 启用虚拟机功能: dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart；    
 安装 WSL 2 之前，必须启用“虚拟化”可选功能，以管理员身份打开 PowerShell 并运行启用虚拟机功能命令。  
 
---搜索镜像-- :搜索mysql相关的镜像  docker search mysql;  
+__搜索镜像__ :搜索mysql相关的镜像  docker search mysql;  
 
 
 
