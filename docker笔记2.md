@@ -1,4 +1,4 @@
-**犬小哈docker教程**:  https://www.quanxiaoha.com/docker/docker-tutorial.html
+**docker**:  https://www.quanxiaoha.com/docker/docker-tutorial.html
 
 docker是一种轻量级的虚拟化技术,目的和虚拟机一样,都是为了床照"隔离环境";   
 虚拟机采用操作系统级的资源隔离,容器采用的是进程级的系统隔离;  
@@ -31,6 +31,10 @@ docker search --help,查看命令参数
 ### iamges命令列出镜像  docker images/  docker images ls;  
 字段说明: REPOSITORY: 来自于哪个仓库；TAG: 镜像的标签信息; IMAGE ID: 镜像的 ID, 如果您看到两个 ID 完全相同，那么实际上，它们指向的是同一个镜像，只是标签名称不同罢了；CREATED: 镜像创建于什么时间；SIZE: 镜像的大小，优秀的镜像一般体积都比较小，小哈更倾向于轻量级的 alpine 版本镜像；
 
+### 使用 inspect 命令查看镜像详细信息 包括创建者各层的数字摘要等  
+docker inspect mysql:5.7;  
 
-
+一个镜像是由多个层（layer）组成的，那么，我们要如何知道各个层的具体内容呢？   
+docker history mysql:5.7,这里的输出是经过美化,将超出的部分都删除掉了,
+如果想要查看具体信息可以添加 --
 
