@@ -5,3 +5,17 @@ https://wqw547243068.github.io/llm_train
 **DP**:数据并行    **pp**:流水线并行  **EP**:专家并行   
 
 LLM 大模型训练之路
+
+**transformer代码结构**:https://blog.csdn.net/dgvv4/article/details/125491693
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
