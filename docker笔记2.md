@@ -1,4 +1,5 @@
 **docker**:  https://www.quanxiaoha.com/docker/docker-tutorial.html
+https://www.quanxiaoha.com/docker/docker-look-image.html
 
 docker是一种轻量级的虚拟化技术,目的和虚拟机一样,都是为了床照"隔离环境";   
 虚拟机采用操作系统级的资源隔离,容器采用的是进程级的系统隔离;  
