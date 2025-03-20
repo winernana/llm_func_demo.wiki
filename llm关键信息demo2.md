@@ -4,10 +4,11 @@ https://wqw547243068.github.io/llm_train
 **TP**:在LLM 分布式推理中最经常使用的是张量并行（TP）
 **DP**:数据并行    **pp**:流水线并行  **EP**:专家并行   
 
-LLM 大模型训练之路
+LLM 大模型训练之路  
 
-**transformer代码结构**:https://blog.csdn.net/dgvv4/article/details/125491693
-****
+**transformer代码结构**:https://blog.csdn.net/dgvv4/article/details/125491693  
+**Transformer详细解读和代码案例**:https://mlln.cn/2022/12/10/Transformer%E8%AF%A6%E7%BB%86%E8%A7%A3%E8%AF%BB%E5%92%8C%E4%BB%A3%E7%A0%81%E6%A1%88%E4%BE%8B/  
+
 ****
 ****
 ****
