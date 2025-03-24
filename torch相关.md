@@ -1,4 +1,4 @@
-**getitem获取数据**  
+**getitem获取数据**  https://blog.csdn.net/QLeelq/article/details/121388746   
 
 import torch  
 from torch.utils.data import Dataset  
