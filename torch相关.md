@@ -1,5 +1,5 @@
 **getitem获取数据**  
-
+'''
 import torch  
 from torch.utils.data import Dataset  
 
@@ -22,3 +22,4 @@ class MyDataset(Dataset):
 d1 = MyDataset()
 print(f'data size is : {len(d1)}')
 print(d1[1])  # 获取索引为1的data和label
+'''
