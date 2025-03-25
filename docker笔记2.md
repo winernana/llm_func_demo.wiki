@@ -16,6 +16,8 @@ Docker 有三大基本概念，分别是镜像（Image）、容器（Container�
 按照 Docker 最佳实践的要求，容器不应该向其存储层内写入任何数据，容器存储层要保持无状态化。所有的文件写入操作，**都应该使用[数据卷（Volume）]**(https://www.quanxiaoha.com/docker/docker-volume.html) 、或者 绑定宿主目录，在这些位置的读写会跳过容器存储层，直接对宿主（或网络存储）发生读写，其性能和稳定性更高。  
 数据卷的生存周期**独立于容器**，容器消亡，数据卷不会消亡。因此，使用数据卷后，容器删除或者重新运行之后，**数据却不会丢失**。  
 
+**镜像**:一个 Docker Registry 中可以包含多个 仓库（Repository）；每个仓库可以包含多个 标签（Tag）；每个标签对应一个镜像。通常一个仓库会包含同一个软件不同版本的镜像,而标签就常用于对应软件的各个版本.我们可以通过<仓库名>:<标签>的格式来指定具体是这个软件哪个版本的镜像.如果不给出标签,将以latest作为默认标签,表示最新的一个版本。例如ubuntu：18.04，如果忽略了标签比如ubuntu，那将视为：ubuntu：latest；
+
 **WLS2**:是 "Windows Subsystem for Linux" 的缩写,是 Windows 系统的 Linux 子系统, 它的主要目标是提高文件系统性能，以及添加完全的系统调用兼容性。
 
 启用虚拟机功能: dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart；    
