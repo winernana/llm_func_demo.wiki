@@ -89,12 +89,18 @@ docker search --help,查看命令参数
 可以通过 pull 命令下载镜像, 命令如下： docker pull [image_name(镜像名称)]:[tag(进行标签,通常是镜像的版本号)]   ex:  docker pull mysql:5.7;  
 
 ### iamges命令列出镜像  docker images/  docker images ls;  
-字段说明: REPOSITORY: 来自于哪个仓库；TAG: 镜像的标签信息; IMAGE ID: 镜像的 ID, 如果您看到两个 ID 完全相同，那么实际上，它们指向的是同一个镜像，只是标签名称不同罢了；CREATED: 镜像创建于什么时间；SIZE: 镜像的大小，优秀的镜像一般体积都比较小，小哈更倾向于轻量级的 alpine 版本镜像；
+字段说明: REPOSITORY: 来自于哪个仓库；TAG: 镜像的标签信息;   
+IMAGE ID: 镜像的 ID, 如果您看到两个 ID 完全相同，那么实际上，它们指向的是同一个镜像，只是标签名称不同罢了；  
+CREATED: 镜像创建于什么时间；  
+SIZE: 镜像的大小，优秀的镜像一般体积都比较小，小哈更倾向于轻量级的 alpine 版本镜像；  
 
-### 使用 inspect 命令查看镜像详细信息 包括创建者各层的数字摘要等  
-docker inspect mysql:5.7;  
+### 使用docker inspect 命令查看镜像详细信息 包括创建者各层的数字摘要等   
+docker inspect mysql:5.7;    
 
-一个镜像是由多个层（layer）组成的，那么，我们要如何知道各个层的具体内容呢？   
-docker history mysql:5.7,这里的输出是经过美化,将超出的部分都删除掉了,
-如果想要查看具体信息可以添加 --
+**查看镜像历史**：一个镜像是由多个层（layer）组成的，那么，我们要如何知道各个层的具体内容呢？   
+docker history mysql:5.7,这里的输出是经过美化,将超出的部分都删除掉了,如果想要查看具体信息可以添加 --no-trunc；  
+docker history --no-trunc mysql:5.7  
+
+
+
 
