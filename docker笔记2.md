@@ -16,8 +16,54 @@ Docker 有三大基本概念，分别是镜像（Image）、容器（Container�
 按照 Docker 最佳实践的要求，容器不应该向其存储层内写入任何数据，容器存储层要保持无状态化。所有的文件写入操作，**都应该使用[数据卷（Volume）]**(https://www.quanxiaoha.com/docker/docker-volume.html) 、或者 绑定宿主目录，在这些位置的读写会跳过容器存储层，直接对宿主（或网络存储）发生读写，其性能和稳定性更高。  
 数据卷的生存周期**独立于容器**，容器消亡，数据卷不会消亡。因此，使用数据卷后，容器删除或者重新运行之后，**数据却不会丢失**。  
 
-**镜像**:一个 Docker Registry 中可以包含多个 仓库（Repository）；每个仓库可以包含多个 标签（Tag）；每个标签对应一个镜像。通常一个仓库会包含同一个软件不同版本的镜像,而标签就常用于对应软件的各个版本.我们可以通过<仓库名>:<标签>的格式来指定具体是这个软件哪个版本的镜像.如果不给出标签,将以latest作为默认标签,表示最新的一个版本。例如ubuntu：18.04，如果忽略了标签比如ubuntu，那将视为：ubuntu：latest；
+**镜像**:一个 Docker Registry 中可以包含多个 仓库（Repository）；每个仓库可以包含多个 标签（Tag）；每个标签对应一个镜像。通常一个仓库会包含同一个软件不同版本的镜像,而标签就常用于对应软件的各个版本.我们可以通过<仓库名>:<标签>的格式来指定具体是这个软件哪个版本的镜像.如果不给出标签,将以latest作为默认标签,表示最新的一个版本。例如ubuntu：18.04，如果忽略了标签比如ubuntu，那将视为：ubuntu：latest；  
 
+**镜像仓库分类**：Docker Registry按照是否对外开放进行划分，可以分为两种类型：公共仓库和私有仓库。  
+**公共仓库**：Docker官方提供了一个公共的镜像仓库，称为Docker Hub（https://hub.docker.com/）。Docker Hub上存储了大量的公共镜像，用户可以通过搜索镜像名称找到自己需要的镜像，并下载到本地使用。  
+**私有仓库**： Docker还支持创建自己的私有镜像仓库，用于存储和共享自定义的镜像。私有仓库可以满足企业或个人对镜像管理的特殊需求，例如安全性、可控性等。常见的私有仓库有Docker官方提供的Docker Registry镜像、Harbor、Nexus等。 
+
+**docker info**:查看docker配置信息;
+**登录仓库**:docker login,是一个用于在Docker registry上进行身份验证的命令。Docker registry是用于存储和分发Docker镜像的镜像仓库。使用Docker login命令，你可以通过提供凭据（用户名和密码）登录到特定的Docker registry。    
+docker login  
+docker login -u 用户名  
+docker login -u 用户名 -p 密码  
+
+ **对于私有Docker registry**，你需要提供相应的URL，通常在登录时会指定。例如，要登录到私registry.example.com，您可以执行以下命令：docker login registry.example.com  
+
+**docker pull**: 用于从Docker镜像仓库中拉取（下载）镜像的命令。  docker pull [OPTIONS] NAME[:TAG|@DIGEST]  
+docker pull nginx:1.25.3  
+
+**docker tag镜像打标签(重命名)**: docker tag nginx:1.25.3  ggg/mynginx:1.25.3 (仓库/标签:版本)  
+也可直接重命名产生一个新的镜像:docker tag ubuntu:latest ubuntu:101
+
+**删除镜像**: docker rmi [镜像id]   docker rmi [镜像名称]:[镜像版本]     
+ docker rmi ubuntu:latest  
+
+**docker image inspect**: 用于获取有关Docker镜像的详细信息。它提供了有关镜像的元数据、配置和历史记录的完整视图。  
+
+**docker run**: 用于以容器的形式运行一个镜像,可以将容器启动为基于镜像的实例  
+OPTIONS：可选参数，用于配置和控制容器的各种方面。常见的选项包括：  
+-d: 后台运行容器，并返回容器 ID；  
+-i: 以交互模式运行容器，通常与 -t 同时使用；  
+-P: 随机端口映射，容器内部端口随机映射到主机的端口；  
+-p: 指定端口映射，格式为： 主机(宿主)端口:容器端口；  
+-t: 为容器重新分配一个伪输入终端，通常与 -i 同时使用；  
+--name="nginx-lb": 为容器指定一个名称；  
+-h "mars": 指定容器的 hostname；  
+-e username="ritchie": 设置环境变量；  
+--cpuset-cpus="0-2" or --cpuset-cpus="0,1,2": 绑定容器到指定 CPU 运行；  
+-m :设置容器使用内存最大值；  
+--network="bridge": 指定容器的网络连接类型；  
+--link=[]: 添加链接到另一个容器；  
+--volume , -v: 绑定一个卷；  
+--rm :shell 退出的时候自动删除容器。(一般不会设置该参数)   
+
+****
+****
+****
+****
+****
+****
 **WLS2**:是 "Windows Subsystem for Linux" 的缩写,是 Windows 系统的 Linux 子系统, 它的主要目标是提高文件系统性能，以及添加完全的系统调用兼容性。
 
 启用虚拟机功能: dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart；    
