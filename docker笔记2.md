@@ -112,13 +112,15 @@ docker load -i redis.tar 或者  docker load < redis.tar
 
 **通过image id删除镜像**: docker rmi 镜像id;   
 
-**清理镜像  docker image prune** docker在使用一段时间之后,系统一般都会残存一些临时的、没有被使用的镜像文件；
+**清理镜像  docker image prune**  使用docker一段时间之后,系统一般都会残存一些临时的、没有被使用的镜像文件；
 参数说明：
 -a, --all: 删除所有没有用的镜像，而不仅仅是临时文件；  
 -f, --force：强制删除镜像文件，无需弹出提示确认；  
 
-****
-****
+**查询docker容器**: docker container ls -a  或者 docker ps -a;  
+
+**查询镜像**: docker images -a;  注意:现有镜像再有容器,有镜像不一定有容器,有容器一定有镜像;   
+
 ****
 ****
 ****
