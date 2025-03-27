@@ -37,8 +37,11 @@ docker pull nginx:1.25.3
 **docker tag镜像打标签(重命名)**: docker tag nginx:1.25.3  ggg/mynginx:1.25.3 (仓库/标签:版本)  
 也可直接重命名产生一个新的镜像:docker tag ubuntu:latest ubuntu:101
 
-**删除镜像**: docker rmi [镜像id]   docker rmi [镜像名称]:[镜像版本]     
- docker rmi ubuntu:latest  
+**删除镜像**: docker rmi [镜像id]   docker rmi [镜像名称]:[镜像版本]   或者     docker image rm [image]  
+参数说明:
+-f, -force: 强制删除镜像，即便有容器引用该镜像；  
+-no-prune: 不要删除未带标签的父镜像；  
+ docker rmi ubuntu:latest   
 
 **docker image inspect**: 用于获取有关Docker镜像的详细信息。它提供了有关镜像的元数据、配置和历史记录的完整视图。  
 
@@ -99,8 +102,39 @@ docker inspect mysql:5.7;
 
 **查看镜像历史**：一个镜像是由多个层（layer）组成的，那么，我们要如何知道各个层的具体内容呢？   
 docker history mysql:5.7,这里的输出是经过美化,将超出的部分都删除掉了,如果想要查看具体信息可以添加 --no-trunc；  
-docker history --no-trunc mysql:5.7  
+docker history --no-trunc mysql:5.7    
 
+**导出镜像**： 通过 docker save 命令可以导出 Docker 镜像。   docker save -o [目标文件/redis.tar]  [镜像名称/redis]:[镜像版本/latest]
+docker save -o redis.tar redis:latest;   
 
+**导入镜像**:可以通过 docker load 命令导入镜像   
+docker load -i redis.tar 或者  docker load < redis.tar   
 
+**通过image id删除镜像**: docker rmi 镜像id;   
 
+**清理镜像  docker image prune** docker在使用一段时间之后,系统一般都会残存一些临时的、没有被使用的镜像文件；
+参数说明：
+-a, --all: 删除所有没有用的镜像，而不仅仅是临时文件；  
+-f, --force：强制删除镜像文件，无需弹出提示确认；  
+
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
