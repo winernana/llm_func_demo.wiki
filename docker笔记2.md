@@ -146,10 +146,14 @@ docker load -i redis.tar 或者  docker load < redis.tar
 
 **docker  restart [container ID or NAMES]** 不管容器是否启动，直接重启;   
 
-****
-****
-****
-****
+**导出容器**:  docker export {容器id} > xxx.tar;  
+
+**导入容器快照**: cat xxx.tar | docker import -test/xxx:v1.0     
+
+**docker import和docker load的区别**: 两者的区别在于容器快照将会丢弃所有的历史记录和元数据信息，而镜像存储文件将保存完整记录，体积也会更大。此外从容器快照文件导入时，也可以重新指定标签等元数据。   
+
+**删除一个已经停止运行的容器**: docker container rm [container ID or NAMES];简写模式（可省略关键字 container ）:docker rm [container ID or NAMES]
+
 ****
 ****
 ****
