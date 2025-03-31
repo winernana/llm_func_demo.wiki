@@ -101,19 +101,19 @@ SIZE: 镜像的大小，优秀的镜像一般体积都比较小，小哈更倾�
 docker inspect mysql:5.7;    
 
 **查看镜像历史**：一个镜像是由多个层（layer）组成的，那么，我们要如何知道各个层的具体内容呢？   
-docker history mysql:5.7,这里的输出是经过美化,将超出的部分都删除掉了,如果想要查看具体信息可以添加 --no-trunc；  
+查看各个层的创建信息: docker history mysql:5.7, 这里的输出是经过美化,将超出的部分都删除掉了,如果想要查看具体信息可以添加 --no-trunc；  
 docker history --no-trunc mysql:5.7    
 
-**导出镜像**： 通过 docker save 命令可以导出 Docker 镜像。   docker save -o [目标文件/redis.tar]  [镜像名称/redis]:[镜像版本/latest]
+**导出镜像**： 通过 docker save 命令可以导出 Docker 镜像。   docker save -o [目标文件/redis.tar]  [镜像名称/redis]:[镜像版本/latest]  
 docker save -o redis.tar redis:latest;   
 
 **导入镜像**:可以通过 docker load 命令导入镜像   
-docker load -i redis.tar 或者  docker load < redis.tar   
+docker load -i redis.tar 或者  docker load < redis.tar    
 
 **通过image id删除镜像**: docker rmi 镜像id;   
 
-**清理镜像  docker image prune**  使用docker一段时间之后,系统一般都会残存一些临时的、没有被使用的镜像文件；
-参数说明：
+**清理镜像  docker image prune**  使用docker一段时间之后,系统一般都会残存一些临时的、没有被使用的镜像文件；  
+参数说明： 
 -a, --all: 删除所有没有用的镜像，而不仅仅是临时文件；  
 -f, --force：强制删除镜像文件，无需弹出提示确认；  
 
@@ -121,15 +121,31 @@ docker load -i redis.tar 或者  docker load < redis.tar
 
 **查询镜像**: docker images -a;  注意:现有镜像再有容器,有镜像不一定有容器,有容器一定有镜像;   
 
-****
-****
-****
-****
-****
-****
-****
-****
-****
+**查询docker日志**: docker logs [容器id | 容器名称]   
+查看最近30分钟的日志: docker logs --since 30m [容器id/容器名称]   
+查看某时间段内的日志: docker logs -t --since="2021-08-18T11:46:37" --until "2021-08-18T11:47:37" CONTAINER_ID;     
+使用grep过滤日志: docker logs CONTAINER_ID | grep 'error';    
+把过滤error的docker日志写入文件: docker logs -t CONTAINER_ID | grep 'error' >> logs_error.txt;     
+查看实时日志: docker logs -f [容器id | 容器名称];   
+**docker日志参考链接**: https://blog.csdn.net/weixin_39506322/article/details/119776737     
+
+**启动终止状态的容器**: docker container start [container ID or NAMES]/  docker start [container ID or NAMES]   
+
+**docker ps**: 查看正在运行中的容器;   
+
+**docker ps -a** :查看所有容器，包括运行中的、已经停止运行的容器。  
+
+**docker ps -l**:查看最新创建的容器，注意，只列出最后创建的容器。docker ps -n=2: -n=2 指定列出最新创建的 2 个容器。  
+
+**docker exec -it [container ID or NAMES] /bin/bash**: 进入docker容器命令;  **退出容器**: exit/ (ctrl + d);    
+
+**docker stop [container ID or NAMES]**: 停止正在运行的容器;   
+**docker kill [container ID or NAMES]**: 强制停止正在运行的容器;    
+
+**docker container ls -a**: 查看已经停止的容器;  
+
+**docker  restart [container ID or NAMES]** 不管容器是否启动，直接重启;   
+
 ****
 ****
 ****
