@@ -91,7 +91,7 @@ docker search --help,查看命令参数
 ### 拉取&下载镜像
 可以通过 pull 命令下载镜像, 命令如下： docker pull [image_name(镜像名称)]:[tag(进行标签,通常是镜像的版本号)]   ex:  docker pull mysql:5.7;  
 
-### iamges命令列出镜像  docker images/  docker images ls;  
+### iamges命令列出镜像  docker images/  docker images ls;   
 字段说明: REPOSITORY: 来自于哪个仓库；TAG: 镜像的标签信息;   
 IMAGE ID: 镜像的 ID, 如果您看到两个 ID 完全相同，那么实际上，它们指向的是同一个镜像，只是标签名称不同罢了；  
 CREATED: 镜像创建于什么时间；  
@@ -178,13 +178,30 @@ docker load -i redis.tar 或者  docker load < redis.tar
 
 **docker volume inspect volume_name**: 查看指定volume_name数据卷的信息;    
 
-**运行容器时挂载数据卷**: docker run -d -it --name=test-nginx -p 8011:80 -v test-vol:/usr/share/nginx/html nginx:1.13.12
-参数说明:
--d : 后台运行容器；  
---name=test-nginx : 指定容器名为 test-nginx;  
--p 8011:80 : 将容器的 80 端口挂载到宿主机的 8011 端口；  
--v test-vol:/usr/share/nginx/html : 将 test-vol 数据卷挂载到容器中的 /usr/share/nginx/html 目录上；  
+**运行容器时挂载数据卷**: docker run -d -it --name=test-nginx -p 8011:80 -v test-vol:/usr/share/nginx/html nginx:1.13.12    
+参数说明:   
+-d : 后台运行容器；   
+--name=test-nginx : 指定容器名为 test-nginx;   
+-p 8011:80 : 将容器的 80 端口挂载到宿主机的 8011 端口；    
+-v test-vol:/usr/share/nginx/html : 将 test-vol 数据卷挂载到容器中的 /usr/share/nginx/html 目录上；   
 
+**--mount**:  docker run -d -it --name=test-nginx -p 8011:80 --mount source=test-vol,target=/usr/share/nginx/html nginx:1.13.12    
+参数说明: --mount source=test-vol,target=/usr/share/nginx/html : 将 test-vol 数据卷挂载到容器中的 /usr/share/nginx/html 目录上；   
+
+**-v 和 --mount有什么区别**: 使用 -v 挂载时，如果宿主机上没有指定文件不会报错，会自动创建指定文件；当使用 --mount时，如果宿主机中没有这个文件会报错找不到指定文件，不会自动创建指定文件。     
+
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
 ****
 ****
 ****
