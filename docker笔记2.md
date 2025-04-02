@@ -190,7 +190,7 @@ docker load -i redis.tar 或者  docker load < redis.tar
 
 **-v 和 --mount有什么区别**: 使用 -v 挂载时，如果宿主机上没有指定文件不会报错，会自动创建指定文件；当使用 --mount时，如果宿主机中没有这个文件会报错找不到指定文件，不会自动创建指定文件。     
 
-****
+**docker volume rm test-vol** : 删除数据卷。
 ****
 ****
 ****
