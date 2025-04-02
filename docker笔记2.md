@@ -99,6 +99,9 @@ SIZE: 镜像的大小，优秀的镜像一般体积都比较小，小哈更倾�
 
 ### 使用docker inspect 命令查看镜像详细信息 包括创建者各层的数字摘要等   
 docker inspect mysql:5.7;    
+可以在Mounts节点查看建立的数据卷信息；
+source： /home/data    宿主机文件夹地址;     
+Destination:   /opt/data  容器中文件夹地址;    
 
 **查看镜像历史**：一个镜像是由多个层（layer）组成的，那么，我们要如何知道各个层的具体内容呢？   
 查看各个层的创建信息: docker history mysql:5.7, 这里的输出是经过美化,将超出的部分都删除掉了,如果想要查看具体信息可以添加 --no-trunc；  
@@ -190,12 +193,27 @@ docker load -i redis.tar 或者  docker load < redis.tar
 
 **-v 和 --mount有什么区别**: 使用 -v 挂载时，如果宿主机上没有指定文件不会报错，会自动创建指定文件；当使用 --mount时，如果宿主机中没有这个文件会报错找不到指定文件，不会自动创建指定文件。     
 
-**docker volume rm test-vol** : 删除数据卷。
-****
-****
-****
-****
-****
+**docker volume rm test-vol** : 删除数据卷。   
+
+**数据卷容器**：  是Docker中管理数据卷的一种高级用法，它允许用户创建一个专门用于数据存储的容器，并将其数据卷挂载到其他容器中。这种方式使得数据可以跨容器共享，同时保持数据的持久性和可移植性。   
+
+**docker create -v /data --name my-volume-container busybox**  创建了一个名为 my-volume-container 的数据卷容器，并将 /data 目录设置为数据卷
+
+**挂载数据卷容器到其他容器**： 
+docker run -d --name my-app1 --volumes-from my-volume-container busybox   
+docker run -d --name my-app2 --volumes-from my-volume-container busybox    
+使用 --volumes-from 选项，my-app1 和 my-app2 容器都将能访问 my-volume-container 中的数据    
+
+**Dockerfile** :  是一个被用来构建 Docker 镜像的文本文件，该文件中包含了一行行的指令（Instruction），这些指令对应着修改、安装、构建、操作的命令，每一行指令构建一层（layer），层层累积，于是有了一个完整的镜像。    
+
+**dockerfile制作说明**  制作镜像必须要先声明一个基础镜像，基于基础镜像，才能在上层做定制化操作;  
+通过 FROM指令可以指定基础镜像，在 Dockerfile 中，FROM 是必备指令，且必须是第一条指令。
+
+"""
+FROM nginx   
+RUN echo '<h1>Hello, Nginx by Docker!</h1>' > /usr/share/nginx/html/index.html   
+""" 
+scratch:代表一个空白镜像;  
 ****
 ****
 ****
