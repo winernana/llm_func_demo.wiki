@@ -1,13 +1,13 @@
 **docker**:  https://www.quanxiaoha.com/docker/docker-tutorial.html  
 https://www.quanxiaoha.com/docker/docker-look-image.html  
 
-docker是一种轻量级的虚拟化技术,目的和虚拟机一样,都是为了床照"隔离环境";   
-虚拟机采用操作系统级的资源隔离,容器采用的是进程级的系统隔离;  
+docker是一种轻量级的虚拟化技术,目的和虚拟机一样,都是为了床照"隔离环境";     
+虚拟机采用操作系统级的资源隔离,容器采用的是进程级的系统隔离;    
 
-**三大特点**:  
-**轻量化**:一台主机上运行的多个 Docker 容器可以共享主机操作系统内核；启动迅速，只需占用很少的计算和内存资源。  
-**标准开放**:Docker 容器基于开放式标准，能够在所有主流 Linux 版本、Microsoft Windows 以及包括 VM、裸机服务器和云在内的任何基础设施上运行。  
-**安全可靠**:Docker 赋予应用的隔离性不仅限于彼此隔离，还独立于底层的基础设施。Docker 默认提供最强的隔离，因此应用出现问题，也只是单个容器的问题，而不会波及到整台主机。
+**三大特点**:    
+**轻量化**:一台主机上运行的多个 Docker 容器可以共享主机操作系统内核；启动迅速，只需占用很少的计算和内存资源。    
+**标准开放**:Docker 容器基于开放式标准，能够在所有主流 Linux 版本、Microsoft Windows 以及包括 VM、裸机服务器和云在内的任何基础设施上运行。    
+**安全可靠**:Docker 赋予应用的隔离性不仅限于彼此隔离，还独立于底层的基础设施。Docker 默认提供最强的隔离，因此应用出现问题，也只是单个容器的问题，而不会波及到整台主机。    
 
 **docker的优势**:能够更高效的利用系统源/更快速的启动时间/一致的运行环境/持续交付和部署/更轻松的迁移/;   
 
@@ -154,6 +154,47 @@ docker load -i redis.tar 或者  docker load < redis.tar
 
 **删除一个已经停止运行的容器**: docker container rm [container ID or NAMES];简写模式（可省略关键字 container ）:docker rm [container ID or NAMES]
 
+**强制删除容器**: docker rm -f 容器id;   
+
+**docker container ls -a**: 查看所有已经创建包括停止运行的容器;  
+
+**删除所有已经停止的容器**： docker container prune;      
+
+**数据卷Volume**:数据卷是一个可供一个或多个容器使用的特殊目录，用于持久化数据以及共享容器间的数据，它以正常的文件或目录的形式存在于宿主机上。 另外，其生命周期独立于容器的生命周期，即当你删除容器时，数据卷并不会被删除。  
+
+**数据卷的特性**:   
+1. 数据卷可以在容器之间共享和重用；    
+2. 对数据卷的修改会立刻生效；   
+3. 更新数据卷不会影响镜像；    
+4. 数据卷默认一直存在，即使容器被删除    
+
+**挂载数据卷**: docker提供了3种不同的方式将数据从宿主机挂载到容器中。
+①：volume (最常用的方式)，所有的 Docker 容器数据都保存在 /var/lib/docker/volumes 目录下。若容器运行时未指定数据卷， Docker 创建容器时会使用默认的匿名卷（名称为一堆很长的 ID）；  
+②：bind mount（比较常用的方式）；    ③: tmpfs mount (一般不用这种方式)  
+
+**docker volume create volume_name**:  创建名为volume_name的数据卷;
+ 
+**docker volume ls**: 查看所有的数据卷;    
+
+**docker volume inspect volume_name**: 查看指定volume_name数据卷的信息;    
+
+**运行容器时挂载数据卷**: docker run -d -it --name=test-nginx -p 8011:80 -v test-vol:/usr/share/nginx/html nginx:1.13.12
+参数说明:
+-d : 后台运行容器；  
+--name=test-nginx : 指定容器名为 test-nginx;  
+-p 8011:80 : 将容器的 80 端口挂载到宿主机的 8011 端口；  
+-v test-vol:/usr/share/nginx/html : 将 test-vol 数据卷挂载到容器中的 /usr/share/nginx/html 目录上；  
+
+****
+****
+****
+****
+****
+****
+****
+****
+****
+****
 ****
 ****
 ****
