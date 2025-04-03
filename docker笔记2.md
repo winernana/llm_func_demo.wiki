@@ -213,8 +213,25 @@ docker run -d --name my-app2 --volumes-from my-volume-container busybox
 FROM nginx   
 RUN echo '<h1>Hello, Nginx by Docker!</h1>' > /usr/share/nginx/html/index.html   
 """ 
-scratch:代表一个空白镜像;  
-****
+scratch:代表一个空白镜像;    
+
+**dockerfile**
+# 基础镜像
+FROM python:3.9-slim
+# 维护者信息
+LABEL maintainer="John Doe <john.doe@example.com>"
+# 设置环境变量
+ENV PORT=8080
+# 设置工作目录
+WORKDIR /app
+# 复制应用代码到镜像中
+COPY . /app
+# 安装依赖
+RUN pip install -r requirements.txt
+# 声明端口
+EXPOSE 8080
+# 容器启动时运行的命令
+CMD ["python", "app.py"]
 ****
 ****
 ****
