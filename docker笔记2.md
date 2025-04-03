@@ -211,7 +211,7 @@ docker run -d --name my-app2 --volumes-from my-volume-container busybox
 
 """
 FROM nginx   
-RUN echo '<h1>Hello, Nginx by Docker!</h1>' > /usr/share/nginx/html/index.html   
+RUN echo \'<h1>Hello, Nginx by Docker!</h1>' > /usr/share/nginx/html/index.html   
 """ 
 scratch:代表一个空白镜像;      
 ________________________________________________________________________
