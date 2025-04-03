@@ -233,8 +233,15 @@ EXPOSE 8080
 \# 容器启动时运行的命令    
 CMD ["python", "app.py"]    
 ________________________________________________________________________
-****
-****
+**构建镜像** docker build -t my-python-app:latest .;    
+参数说明: 
+-t 参数指定镜像的名称和标签（如 my-python-app:latest）。  
+\. 表示当前目录为构建上下文。    
+**运行容器**: docker run -d -p 8080:8080 --name my-python-app-container my-python-app;   
+-d 表示后台运行。     
+-p 8080:8080 将容器的 8080 端口映射到宿主机的 8080 端口。     
+--name 指定容器的名称。     
+my-python-app 是镜像名称。     
 ****
 ****
 ****
