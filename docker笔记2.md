@@ -207,13 +207,19 @@ docker run -d --name my-app2 --volumes-from my-volume-container busybox
 **Dockerfile** :  是一个被用来构建 Docker 镜像的文本文件，该文件中包含了一行行的指令（Instruction），这些指令对应着修改、安装、构建、操作的命令，每一行指令构建一层（layer），层层累积，于是有了一个完整的镜像。    
 
 **dockerfile制作说明**  制作镜像必须要先声明一个基础镜像，基于基础镜像，才能在上层做定制化操作;  
-通过 FROM指令可以指定基础镜像，在 Dockerfile 中，FROM 是必备指令，且必须是第一条指令。
+通过 FROM指令可以指定基础镜像，在 Dockerfile 中，FROM 是必备指令，且必须是第一条指令。  
 
 """
 FROM nginx   
 RUN echo \'<h1>Hello, Nginx by Docker!</h1>' > /usr/share/nginx/html/index.html   
 """ 
-scratch:代表一个空白镜像;      
+scratch:代表一个空白镜像;      from scratch 以scratch为基础镜像,表示不以任何镜像为基础  
+
+**FROM指令**可以指定基础镜像，在 Dockerfile 中，FROM 是必备指令，且必须是第一条指令  
+
+**RUN 指令:**用于执行终端操作的 shell 命令，另外，RUN 指令也是编写 Dockerfile 最常用的指令之一。它支持的格式有如下两种：  
+RUN <命令>; RUN ["可执行文件", "参数1", "参数2"]  
+RUN ["./test.php", "dev", "offline"] 等价于 RUN ./test.php dev offline   
 ________________________________________________________________________
 **dockerfile**    
 \# 基础镜像    
@@ -245,10 +251,15 @@ ________________________________________________________________________
 --name 指定容器的名称。     
 my-python-app 是镜像名称。     
 
+**docker build 的其他用法**  
+**除了通过 Dockerfile 来构建镜像外，还可以直接通过 URL 构建**  
+docker build -t hello-world https://github.com/docker-library/hello-world.git#master:amd64/hello-world   
 
-****
-****
-****
+**通过 tar 压缩包构建镜像** 
+docker build http://server/context.tar.gz  
+如果给定的 URL 是个 tar 压缩包，那么 Docker 会自动下载这个压缩包，并自动解压，以其作为上下文开始构建。
+
+**Dockerfile 制作镜像**
 ****
 ****
 ****
