@@ -18,3 +18,16 @@ TEMPLATE_SYSTEM_STEPWISE = '''
 此处为本轮分析的小结，力求在历史分析的基础上取得进展。除非需要修正，否则不必重复历史分析中已有的内容。  
 `</summary>`  '''.strip()    
 
+逐步查询模板  
+TEMPLATE_QUERY_STEPWISE = '''
+`<task>{task}</task>`   
+
+`<reasoning>{reasoning}</reasoning>`   
+
+`<experience>  ```yaml{experience}```   </experience>`   
+'''.strip()   
+
+DEFAULT_REASONING = '这是首轮分析，暂无历史分析内容。'  
+DEFAULT_EXPERIENCE = '未检索到相关经验，请独立开展分析。'   
+
+
