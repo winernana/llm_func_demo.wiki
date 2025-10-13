@@ -30,4 +30,7 @@ TEMPLATE_QUERY_STEPWISE = '''
 DEFAULT_REASONING = '这是首轮分析，暂无历史分析内容。'  
 DEFAULT_EXPERIENCE = '未检索到相关经验，请独立开展分析。'   
 
+https://www.cnblogs.com/hls-code/p/15349139.html  yaml数据格式样例
+
+
 
