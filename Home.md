@@ -14,5 +14,6 @@ TEMPLATE_SYSTEM_STEPWISE = '''
 每轮分析的最后请按照以下 XML格式对你的分析过程进行小结（放在*-summary-* *-/summary-*中），包括分析思路、关键发现（关键结论、合理猜测、有价值的中间结果）、证据支撑。这些内容会被记录，以供你在后续分析中访问（会作为历史分析内容存放在 *-reasoning- -/reasoning- * 中）。请确保小结内容简洁、信息丰富、重点突出。如果认为分析已经足够充分，请设置 `end_of_reasoning=True`，该属性默认为 `False`。  
 summary end_of_reasoning=False   
 此处为本轮分析的小结，力求在历史分析的基础上取得进展。除非需要修正，否则不必重复历史分析中已有的内容。  
-*-/summary- *'''.strip()  
+*-/summary- *'''.strip()    
 
+`<summary end_of_reasoning=False>`
