@@ -33,6 +33,13 @@ finetuning扮演的角色:<br>
 
 向量数据库  向量数据库是一种专门应用于存储和查询向量数据的数据库系统;可实现向量数据的相似度搜索,聚类,降维等操作;
 
+| 系统           | 存放位置                      | 字段示例                                | 获取方式                                         |
+| ------------ | ------------------------- | ----------------------------------- | -------------------------------------------- |
+| **FAISS**（库） | 用户侧的 JSON/TSV/Python dict | `{id: "doc1", text: "西安机票贵是因为..."}` | 自己维护 `id→text` 表                             |
+| **Milvus**   | 表字段（collection schema）    | `VARCHAR(65535) text`               | 查询时 `output_fields=["text"]` 直接返回            |
+| **Pinecone** | metadata 容器               | `metadata={"text": "原文..."}`        | 搜索时 `include_metadata=True`                  |
+| **Weaviate** | 对象属性                      | `properties: {content: "原文..."}`    | GraphQL `_additional { id }` 一并读出            |
+| **PgVector** | PostgreSQL 普通列            | `text TEXT`                         | SQL `SELECT text FROM docs WHERE id=ANY($1)` |
 
 
 
