@@ -1,3 +1,5 @@
+**parse_word_pdf_wpsfile1 和 parse_word_pdf_wpsfile2合并可用 **  
+
 _**base.py**_
 
 import os
