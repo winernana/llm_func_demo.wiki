@@ -23,3 +23,8 @@ d1 = MyDataset()
 print(f'data size is : {len(d1)}')  
 print(d1[1])  # 获取索引为1的data和label  
 '''
+ 
+**VGG架构卷积神经网络**  
+vgg块、 加载数据块、 构建模型块、 损失函数、优化器，包括完整代码
+https://blog.csdn.net/beilizhang/article/details/114832700     
+
