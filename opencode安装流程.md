@@ -10,4 +10,48 @@ sudo mv opencode /usr/local/bin/
 sudo chmod +x /usr/local/bin/opencode  
 运行 opencode --version 确认是否安装成功 
 
+手动下载二进制包
+这是最通用的方法，不依赖特定的包管理器，但需要手动操作路径。
 
+下载：从Node.js官网获取适用于Linux的二进制文件（.tar.xz格式），例如：
+
+bash
+wget https://nodejs.org/dist/v22.15.0/node-v22.15.0-linux-x64.tar.xz    注意可选择高版本
+解压：
+
+bash
+tar -xf node-v22.15.0-linux-x64.tar.xz
+设置环境变量：将解压后bin目录下的node和npm链接到系统路径（如/usr/local/bin），以便在任意位置执行：
+bash
+sudo ln -s /path/to/your/node-v18.20.8-linux-x64/bin/node /usr/local/bin/node
+sudo ln -s /path/to/your/node-v18.20.8-linux-x64/bin/npm /usr/local/bin/npm
+✅ 验证安装
+无论用哪种方法，安装完成后，都可以通过以下命令验证是否成功：
+
+bash
+node -v
+npm -v
+如果输出了版本号，就代表安装成功了。
+"""
+方法一：重新下载正确版本（推荐）
+bash
+# 1. 删除之前错误版本
+rm -rf /data/node-v22.15.0-linux-x64
+rm -f /data/node-v22.15.0-linux-x64.tar.xz
+
+# 2. 下载 ARM64 版本
+cd /data
+wget https://nodejs.org/dist/v22.15.0/node-v22.15.0-linux-arm64.tar.xz
+
+# 3. 解压
+tar -xf node-v22.15.0-linux-arm64.tar.xz -C /data/
+
+# 4. 删除旧软链接并重建
+sudo rm -f /usr/local/bin/node /usr/local/bin/npm
+sudo ln -s /data/node-v22.15.0-linux-arm64/bin/node /usr/local/bin/node
+sudo ln -s /data/node-v22.15.0-linux-arm64/bin/npm /usr/local/bin/npm
+
+# 5. 验证
+node -v
+npm -v
+"""
