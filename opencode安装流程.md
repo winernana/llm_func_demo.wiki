@@ -55,3 +55,21 @@ sudo ln -s /data/node-v22.15.0-linux-arm64/bin/npm /usr/local/bin/npm
 node -v
 npm -v
 """
+nodejs安装完后,通过npm安装opencode:
+# 尝试腾讯云镜像
+npm i -g opencode-ai@latest --registry=https://mirrors.cloud.tencent.com/npm/
+
+# 或华为云镜像
+npm i -g opencode-ai@latest --registry=https://mirrors.huaweicloud.com/repository/npm/
+
+安装完成后检测
+"""
+# 查看帮助
+opencode --help
+# 启动交互式会话
+opencode
+# 查看当前配置
+opencode config
+"""
+opencode --version
+-bash: opencode: command not found---{这个错误说明虽然 npm 显示安装成功，但 opencode 命令没有添加到系统的 PATH 环境变量中。这在用 -g 全局安装时偶尔会发生。}
