@@ -1,8 +1,12 @@
 tar -xzf opencode-linux-x64.tar.gz && chmod +x opencode && sudo mv opencode /usr/local/bin/ && opencode --version    
 https://github.com/opencode-ai/opencode/releases  / https://github.com/anomalyco/opencode/releases  下载对应的安装包 opencode-linux-x64.tar.gz  
+  
+```
+# 删除历史残留信息
 **rm -f /usr/local/bin/opencode**   
-**rm -rf ~/.opencode ~/.config/opencode ~/.local/share/opencode**   
-```tar -xzf opencode-linux-arm64.tar.gz
+**rm -rf ~/.opencode ~/.config/opencode ~/.local/share/opencode** 
+解压安装
+tar -xzf opencode-linux-arm64.tar.gz
 chmod +x opencode
 sudo mv opencode /usr/local/bin/opencode
 ```
