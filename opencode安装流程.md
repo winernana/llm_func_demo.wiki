@@ -14,27 +14,42 @@ sudo mv opencode /usr/local/bin/opencode
 配置模型,配置文件,全局配置~/.config/opencode/opencode.json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "my-provider/my-model-id",
   "provider": {
-    "my-provider": {
+    "ds_loacl": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "我的自定义模型服务",
+      "name": "ds_loacl",
       "options": {
-        "baseURL": "http://127.0.0.1:1234/v1",
-        "apiKey": "sk-your-api-key-here"
+        "baseURL": "http://10.246.136.36:8006/v1",
+        "apiKey": "Finance36@szdsv4"
       },
       "models": {
-        "my-model-id": {
-          "name": "我的模型显示名称",
-          "limit": {
-            "context": 128000,
-            "output": 16384
-          },
+        // 这里必须是服务端 /v1/models 返回的真实 id
+        "DeepSeek-V4-Flash-w8a8-mtp": {
+          "name": "DeepSeek-V4-Flash-w8a8-mtp",
+          "limit": { "context": 70000, "output": 30000 },
+          "tool_call": true
+        }
+      }
+    },
+    "qw_loacl": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "qw_loacl",
+      "options": {
+        "baseURL": "http://10.246.136.42:8010/v1",
+        "apiKey": "Finance42@szqwen3635"
+      },
+      "models": {
+        // 同样，替换为 Qwen 服务返回的真实 id
+        "Qwen3.6-35B-A3B": {
+          "name": "Qwen3.6-35B-A3B",
+          "limit": { "context": 80000, "output": 50000 },
           "tool_call": true
         }
       }
     }
-  }
+  },
+  // 可选：设置默认模型
+  "model": "ds_loacl/DeepSeek-V4-Flash-w8a8-mtp"
 }
 ```
 windows版本安装包: https://opencode.ai/download
