@@ -1,5 +1,6 @@
 tar -xzf opencode-linux-x64.tar.gz && chmod +x opencode && sudo mv opencode /usr/local/bin/ && opencode --version    
-https://github.com/opencode-ai/opencode/releases  下载对应的安装包 opencode-linux-x64.tar.gz   
+https://github.com/opencode-ai/opencode/releases  下载对应的安装包 opencode-linux-x64.tar.gz
+windows版本安装包: https://opencode.ai/download   
 
 opencode基于安装包在linux服务器上安装:  
 方式一：下载预编译二进制文件（最适合服务器环境）
