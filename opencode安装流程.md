@@ -9,6 +9,33 @@ https://github.com/opencode-ai/opencode/releases  / https://github.com/anomalyco
 tar -xzf opencode-linux-arm64.tar.gz
 chmod +x opencode
 sudo mv opencode /usr/local/bin/opencode
+
+
+配置模型,配置文件,全局配置~/.config/opencode/opencode.json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "my-provider/my-model-id",
+  "provider": {
+    "my-provider": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "我的自定义模型服务",
+      "options": {
+        "baseURL": "http://127.0.0.1:1234/v1",
+        "apiKey": "sk-your-api-key-here"
+      },
+      "models": {
+        "my-model-id": {
+          "name": "我的模型显示名称",
+          "limit": {
+            "context": 128000,
+            "output": 16384
+          },
+          "tool_call": true
+        }
+      }
+    }
+  }
+}
 ```
 windows版本安装包: https://opencode.ai/download
    
